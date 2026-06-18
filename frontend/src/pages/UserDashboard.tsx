@@ -14,6 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
+import { BubbleButton } from '../components/BubbleButton';
 
 interface StoreItem {
   id: string;
@@ -277,33 +278,34 @@ export const UserDashboard: React.FC = () => {
                       </div>
                     </div>
                     <div className="flex gap-1.5">
-                      <button
+                      <BubbleButton
                         onClick={() => openRatingModal(store, 'edit')}
-                        className="text-[10px] px-2 py-1 border-2 border-black bg-white hover:bg-neo-secondary text-black font-black uppercase tracking-wider transition-colors cursor-pointer"
+                        className="text-[10px] px-2 py-1 font-black uppercase tracking-wider transition-colors cursor-pointer"
                       >
                         Modify
-                      </button>
-                      <button
+                      </BubbleButton>
+                      <BubbleButton
                         onClick={() => {
                           if (store.userSubmittedRatingId) {
                             deleteRatingMutation.mutate(store.userSubmittedRatingId);
                           }
                         }}
                         disabled={deleteRatingMutation.isPending}
-                        className="text-[10px] px-2 py-1 border-2 border-black bg-white hover:bg-neo-accent text-black font-black uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer"
+                        className="text-[10px] px-2 py-1 font-black uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer"
                       >
                         Remove
-                      </button>
+                      </BubbleButton>
                     </div>
                   </div>
                 ) : (
-                  <button
+                  <BubbleButton
                     onClick={() => openRatingModal(store, 'add')}
-                    className="w-full flex items-center justify-center gap-2 py-2 border-4 border-black bg-neo-secondary hover:bg-neo-accent text-black text-xs font-black uppercase tracking-wider transition-all hover:shadow-neo-sm active:translate-y-[2px] active:shadow-none cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 py-2 text-xs font-black uppercase tracking-wider transition-all hover:shadow-neo-sm active:translate-y-[2px] active:shadow-none cursor-pointer"
+                    containerClassName="w-full"
                   >
                     <Star className="h-3.5 w-3.5 stroke-[2px]" />
                     Rate this Store
-                  </button>
+                  </BubbleButton>
                 )}
               </div>
             </div>
@@ -319,20 +321,20 @@ export const UserDashboard: React.FC = () => {
             {storesData.meta.total} stores)
           </span>
           <div className="flex gap-2">
-            <button
+            <BubbleButton
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
-              className="flex items-center gap-1.5 px-3 py-1.5 border-2 border-black bg-white text-black font-black uppercase tracking-wider hover:bg-neo-secondary hover:shadow-neo-sm disabled:opacity-40 transition-all text-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 font-black uppercase tracking-wider disabled:opacity-40 transition-all text-xs cursor-pointer"
             >
               <ChevronLeft className="h-3.5 w-3.5 stroke-[3px]" /> Prev
-            </button>
-            <button
+            </BubbleButton>
+            <BubbleButton
               disabled={page >= storesData.meta.totalPages}
               onClick={() => setPage((p) => p + 1)}
-              className="flex items-center gap-1.5 px-3 py-1.5 border-2 border-black bg-white text-black font-black uppercase tracking-wider hover:bg-neo-secondary hover:shadow-neo-sm disabled:opacity-40 transition-all text-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 font-black uppercase tracking-wider disabled:opacity-40 transition-all text-xs cursor-pointer"
             >
               Next <ChevronRight className="h-3.5 w-3.5 stroke-[3px]" />
-            </button>
+            </BubbleButton>
           </div>
         </div>
       )}
@@ -372,26 +374,28 @@ export const UserDashboard: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex gap-3">
-              <button
+            <div className="flex gap-3 w-full">
+              <BubbleButton
                 onClick={() => {
                   setRatingModal(null);
                   setSelectedRating(0);
                 }}
-                className="flex-1 py-2.5 border-4 border-black bg-white hover:bg-neo-secondary text-black text-sm font-black uppercase tracking-wider transition-all cursor-pointer"
+                className="py-2.5 text-sm font-black uppercase tracking-wider transition-all cursor-pointer w-full"
+                containerClassName="flex-1"
               >
                 Cancel
-              </button>
-              <button
+              </BubbleButton>
+              <BubbleButton
                 onClick={handleSubmitRating}
                 disabled={submitRatingMutation.isPending || selectedRating === 0}
-                className="flex-1 py-2.5 border-4 border-black bg-neo-secondary hover:bg-neo-accent disabled:bg-neo-secondary/50 text-black text-sm font-black uppercase tracking-wider transition-all shadow-neo-sm active:translate-x-1 active:translate-y-1 active:shadow-none flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed"
+                className="py-2.5 text-sm font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 w-full"
+                containerClassName="flex-1"
               >
                 {submitRatingMutation.isPending && (
                   <Loader2 className="h-4 w-4 stroke-[3px] animate-spin" />
                 )}
                 {ratingModal.mode === 'edit' ? 'Update Rating' : 'Submit Rating'}
-              </button>
+              </BubbleButton>
             </div>
           </div>
         </div>

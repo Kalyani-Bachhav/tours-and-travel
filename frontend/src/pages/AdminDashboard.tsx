@@ -26,10 +26,9 @@ import {
   CartesianGrid, 
   Tooltip, 
   ResponsiveContainer, 
-  PieChart, 
-  Pie, 
-  Cell, 
-  Legend 
+  PieChart,
+  Pie,
+  Cell
 } from 'recharts';
 
 interface UserItem {
@@ -59,8 +58,8 @@ export const AdminDashboard: React.FC = () => {
   // User management states
   const [userSearch, setUserSearch] = useState('');
   const [userRoleFilter, setUserRoleFilter] = useState<string>('');
-  const [userSortBy, setUserSortBy] = useState('createdAt');
-  const [userSortOrder, setUserSortOrder] = useState<'asc' | 'desc'>('desc');
+  const [userSortBy] = useState('createdAt');
+  const [userSortOrder] = useState<'asc' | 'desc'>('desc');
   const [userPage, setUserPage] = useState(1);
   const [userModalOpen, setUserModalOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<UserItem | null>(null);
@@ -370,19 +369,17 @@ export const AdminDashboard: React.FC = () => {
       <div className="flex gap-4 border-b-4 border-black pb-4">
         <button
           onClick={() => setActiveTab('users')}
-          className={`px-4 py-2 border-4 border-black text-sm font-black uppercase tracking-wider transition-all duration-100 shadow-neo-sm cursor-pointer ${
-            activeTab === 'users' ? 'bg-neo-secondary text-black translate-y-[2px]' : 'bg-white text-black hover:bg-neo-secondary hover:shadow-neo-md active:translate-y-[2px] active:shadow-none'
-          }`}
+          className={`custom-btn btn-2 ${activeTab === 'users' ? 'btn-3' : ''}`}
+          style={{ width: 'auto', padding: '0 20px', maxWidth: 'none', margin: 0 }}
         >
-          User Management
+          <span>User Management</span>
         </button>
         <button
           onClick={() => setActiveTab('stores')}
-          className={`px-4 py-2 border-4 border-black text-sm font-black uppercase tracking-wider transition-all duration-100 shadow-neo-sm cursor-pointer ${
-            activeTab === 'stores' ? 'bg-neo-secondary text-black translate-y-[2px]' : 'bg-white text-black hover:bg-neo-secondary hover:shadow-neo-md active:translate-y-[2px] active:shadow-none'
-          }`}
+          className={`custom-btn btn-2 ${activeTab === 'stores' ? 'btn-3' : ''}`}
+          style={{ width: 'auto', padding: '0 20px', maxWidth: 'none', margin: 0 }}
         >
-          Store Management
+          <span>Store Management</span>
         </button>
       </div>
 
@@ -431,9 +428,13 @@ export const AdminDashboard: React.FC = () => {
                 setEditingUser(null);
                 setUserModalOpen(true);
               }}
-              className="py-2.5 px-4 border-4 border-black bg-neo-secondary hover:bg-neo-accent text-black text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-neo-sm transition-all active:translate-x-1 active:translate-y-1 active:shadow-none"
+              className="custom-btn btn-1"
+              style={{ margin: 0 }}
             >
-              <Plus className="h-4 w-4 stroke-[3px]" /> Add User
+              <svg>
+                <rect x="0" y="0" fill="none" width="100%" height="100%"/>
+              </svg>
+              <Plus className="h-4 w-4 stroke-[3px] mr-2" /> Add User
             </button>
           </div>
 
@@ -550,9 +551,13 @@ export const AdminDashboard: React.FC = () => {
                 setEditingStore(null);
                 setStoreModalOpen(true);
               }}
-              className="py-2.5 px-4 border-4 border-black bg-neo-secondary hover:bg-neo-accent text-black text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-neo-sm transition-all active:translate-x-1 active:translate-y-1 active:shadow-none"
+              className="custom-btn btn-1"
+              style={{ margin: 0 }}
             >
-              <Plus className="h-4 w-4 stroke-[3px]" /> Add Store
+              <svg>
+                <rect x="0" y="0" fill="none" width="100%" height="100%"/>
+              </svg>
+              <Plus className="h-4 w-4 stroke-[3px] mr-2" /> Add Store
             </button>
           </div>
 
@@ -726,10 +731,13 @@ export const AdminDashboard: React.FC = () => {
               <button
                 type="submit"
                 disabled={saveUserMutation.isPending}
-                className="w-full py-3 border-4 border-black bg-neo-secondary hover:bg-neo-accent disabled:bg-neo-secondary/50 text-black font-black uppercase tracking-wider text-sm transition-all duration-100 shadow-neo-sm active:translate-x-1 active:translate-y-1 active:shadow-none cursor-pointer flex items-center justify-center gap-2 mt-4"
+                className="custom-btn btn-4"
+                style={{ maxWidth: '100%', marginTop: '1rem', opacity: saveUserMutation.isPending ? 0.7 : 1 }}
               >
-                {saveUserMutation.isPending && <Loader2 className="h-4 w-4 stroke-[3px] animate-spin" />}
-                {editingUser ? 'Update Account' : 'Register User'}
+                <span>
+                  {saveUserMutation.isPending && <Loader2 className="h-4 w-4 stroke-[3px] animate-spin" />}
+                  {editingUser ? 'Update Account' : 'Register User'}
+                </span>
               </button>
             </form>
           </div>
@@ -798,10 +806,13 @@ export const AdminDashboard: React.FC = () => {
               <button
                 type="submit"
                 disabled={saveStoreMutation.isPending}
-                className="w-full py-3 border-4 border-black bg-neo-secondary hover:bg-neo-accent disabled:bg-neo-secondary/50 text-black font-black uppercase tracking-wider text-sm transition-all duration-100 shadow-neo-sm active:translate-x-1 active:translate-y-1 active:shadow-none cursor-pointer flex items-center justify-center gap-2 mt-4"
+                className="custom-btn btn-4"
+                style={{ maxWidth: '100%', marginTop: '1rem', opacity: saveStoreMutation.isPending ? 0.7 : 1 }}
               >
-                {saveStoreMutation.isPending && <Loader2 className="h-4 w-4 stroke-[3px] animate-spin" />}
-                {editingStore ? 'Update Store' : 'Create Store'}
+                <span>
+                  {saveStoreMutation.isPending && <Loader2 className="h-4 w-4 stroke-[3px] animate-spin" />}
+                  {editingStore ? 'Update Store' : 'Create Store'}
+                </span>
               </button>
             </form>
           </div>

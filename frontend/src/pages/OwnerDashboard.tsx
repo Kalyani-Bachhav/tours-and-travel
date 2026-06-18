@@ -12,6 +12,7 @@ import {
   MapPin,
   Mail,
 } from 'lucide-react';
+import { BubbleButton } from '../components/BubbleButton';
 import {
   AreaChart,
   Area,
@@ -309,20 +310,20 @@ export const OwnerDashboard: React.FC = () => {
                   Page {ratingsData.meta.page} of {ratingsData.meta.totalPages} ({ratingsData.meta.total} reviews)
                 </span>
                 <div className="flex gap-2">
-                  <button
+                  <BubbleButton
                     disabled={historyPage <= 1}
                     onClick={() => setHistoryPage((p) => p - 1)}
-                    className="p-1.5 border-2 border-black bg-white text-black disabled:opacity-40 hover:bg-neo-secondary hover:shadow-neo-sm transition-all cursor-pointer"
+                    className="p-1.5 disabled:opacity-40 transition-all cursor-pointer"
                   >
                     <ChevronLeft className="h-4 w-4 stroke-[3px]" />
-                  </button>
-                  <button
+                  </BubbleButton>
+                  <BubbleButton
                     disabled={historyPage >= ratingsData.meta.totalPages}
                     onClick={() => setHistoryPage((p) => p + 1)}
-                    className="p-1.5 border-2 border-black bg-white text-black disabled:opacity-40 hover:bg-neo-secondary hover:shadow-neo-sm transition-all cursor-pointer"
+                    className="p-1.5 disabled:opacity-40 transition-all cursor-pointer"
                   >
                     <ChevronRight className="h-4 w-4 stroke-[3px]" />
-                  </button>
+                  </BubbleButton>
                 </div>
               </div>
             )}
